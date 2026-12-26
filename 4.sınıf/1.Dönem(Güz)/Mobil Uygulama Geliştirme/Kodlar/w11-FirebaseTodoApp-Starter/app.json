@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "FirebaseTodoApp",
+    "slug": "w11-firebase-todo-app-starter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2563eb"
+      }
+    }
+  }
+}

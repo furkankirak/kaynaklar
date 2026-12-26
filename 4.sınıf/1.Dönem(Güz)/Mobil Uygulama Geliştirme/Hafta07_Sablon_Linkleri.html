@@ -1,0 +1,394 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BSM447 Hafta 7 · Şablonlar</title><style>
+:root{--bg:#f8fafc;--fg:#0f172a;--mut:#475569;--card:#fff;--line:#e2e8f0;--acc:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111a2e;--line:#1e293b;--acc:#60a5fa}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 system-ui,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 22px}
+.card{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.no{flex:none;width:56px;height:56px;border-radius:12px;background:var(--acc);color:#fff;font-size:30px;font-weight:700;display:grid;place-items:center}
+.bd{flex:1;min-width:0}h2{margin:0;font-size:22px}.bd p{margin:2px 0 12px;color:var(--mut)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.go,.cp{font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;cursor:pointer;text-decoration:none}
+.go{background:var(--acc);color:#fff;border:0}.cp{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+details{margin-top:12px}pre{overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.4 ui-monospace,Consolas,monospace;font-variant-ligatures:none;max-height:340px}
+ol{color:var(--mut);padding-left:20px}</style></head><body><main><h1>BSM447 · Hafta 7 · FlatList ve API</h1><p class="sub">Öğr. Gör. Dr. Ahmet Şanslı · 5 Kasım 2026</p><ol><li>Adım başında ilgili <b>Snack'te aç</b> butonuna tıklayın.</li><li>Snack açılınca <b>Save</b> ile kendi hesabınıza kaydedin (SDK 55 seçili kalsın).</li><li>Link açılmazsa: yeni Snack → App.js'i silin → <b>Kodu kopyala</b> → yapıştırın.</li><li>Kişi Rehberi internetten veri çeker (randomuser.me). Okulda ağ engeli olursa telefonun mobil verisini deneyin.</li></ol>
+<section class="card"><div class="no">1</div><div class="bd"><h2>5000 satır (ScrollView)</h2><p>1. blok · Adım 1 · okunacak, çalıştırılacak; Adım 2&#x27;de FlatList&#x27;e çevrilecek</p><div class="btns"><a class="go" href="https://snack.expo.dev/?name=w07-5000-satir&amp;description=BSM447%20Hafta%207%20%C2%B7%205000%20sat%C4%B1r%20%28ScrollView%29&amp;sdkVersion=55.0.0&amp;platform=web&amp;code=import%20%7B%20Pressable%2C%20ScrollView%2C%20StyleSheet%2C%20Text%2C%20View%20%7D%20from%20%27react-native%27%3B%0Aimport%20%7B%20SafeAreaProvider%2C%20SafeAreaView%20%7D%20from%20%27react-native-safe-area-context%27%3B%0A%0A%2F%2F%20BU%20SAYIYI%20DE%C4%9E%C4%B0%C5%9ET%C4%B0REREK%20DENEY%C4%B0N%3A%20100%20-%3E%201000%20-%3E%205000%0Aconst%20COUNT%20%3D%205000%3B%0Aconst%20DATA%20%3D%20Array.from%28%7B%20length%3A%20COUNT%20%7D%2C%20%28_%2C%20i%29%20%3D%3E%20%28%7B%20id%3A%20String%28i%20%2B%201%29%2C%20title%3A%20%60%C3%9Cr%C3%BCn%20%24%7Bi%20%2B%201%7D%60%20%7D%29%29%3B%0A%0Aconst%20drawnRows%20%3D%20new%20Set%28%29%3B%20%2F%2F%20%C3%87izilen%20sat%C4%B1rlar%20%28yaln%C4%B1zca%20bu%20deney%20i%C3%A7in%29%0A%0Afunction%20Row%28%7B%20title%20%7D%29%20%7B%0A%20%20drawnRows.add%28title%29%3B%20%2F%2F%20Ayn%C4%B1%20sat%C4%B1r%20yeniden%20%C3%A7izilirse%20iki%20kez%20say%C4%B1lmaz%0A%20%20return%20%28%0A%20%20%20%20%3CView%20style%3D%7Bstyles.row%7D%3E%0A%20%20%20%20%20%20%3CText%3E%7Btitle%7D%3C%2FText%3E%0A%20%20%20%20%3C%2FView%3E%0A%20%20%29%3B%0A%7D%0A%0Aexport%20default%20function%20App%28%29%20%7B%0A%20%20return%20%28%0A%20%20%20%20%3CSafeAreaProvider%3E%0A%20%20%20%20%20%20%3CSafeAreaView%20style%3D%7Bstyles.container%7D%3E%0A%20%20%20%20%20%20%20%20%3CPressable%20style%3D%7Bstyles.button%7D%20onPress%3D%7B%28%29%20%3D%3E%20console.log%28%27%C3%87izilen%20sat%C4%B1r%3A%27%2C%20drawnRows.size%29%7D%3E%0A%20%20%20%20%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.buttonText%7D%3EKa%C3%A7%20sat%C4%B1r%20%C3%A7izildi%3F%3C%2FText%3E%0A%20%20%20%20%20%20%20%20%3C%2FPressable%3E%0A%20%20%20%20%20%20%20%20%3CScrollView%3E%0A%20%20%20%20%20%20%20%20%20%20%7BDATA.map%28%28item%29%20%3D%3E%20%28%0A%20%20%20%20%20%20%20%20%20%20%20%20%3CRow%20key%3D%7Bitem.id%7D%20title%3D%7Bitem.title%7D%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%29%29%7D%0A%20%20%20%20%20%20%20%20%3C%2FScrollView%3E%0A%20%20%20%20%20%20%3C%2FSafeAreaView%3E%0A%20%20%20%20%3C%2FSafeAreaProvider%3E%0A%20%20%29%3B%0A%7D%0A%0Aconst%20styles%20%3D%20StyleSheet.create%28%7B%0A%20%20container%3A%20%7B%0A%20%20%20%20flex%3A%201%2C%0A%20%20%7D%2C%0A%20%20button%3A%20%7B%0A%20%20%20%20margin%3A%2012%2C%0A%20%20%20%20padding%3A%2012%2C%0A%20%20%20%20borderRadius%3A%2010%2C%0A%20%20%20%20backgroundColor%3A%20%27%232563eb%27%2C%0A%20%20%7D%2C%0A%20%20buttonText%3A%20%7B%0A%20%20%20%20color%3A%20%27%23fff%27%2C%0A%20%20%20%20textAlign%3A%20%27center%27%2C%0A%20%20%7D%2C%0A%20%20row%3A%20%7B%0A%20%20%20%20padding%3A%2014%2C%0A%20%20%20%20borderBottomWidth%3A%201%2C%0A%20%20%20%20borderBottomColor%3A%20%27%23e2e8f0%27%2C%0A%20%20%7D%2C%0A%7D%29%3B%0A" target="_blank" rel="noopener">Snack'te aç</a><button class="cp" data-i="1">Kodu kopyala</button></div><details><summary>Kodu göster</summary><pre id="c1">import { Pressable, ScrollView, StyleSheet, Text, View } from &#x27;react-native&#x27;;
+import { SafeAreaProvider, SafeAreaView } from &#x27;react-native-safe-area-context&#x27;;
+
+// BU SAYIYI DEĞİŞTİREREK DENEYİN: 100 -&gt; 1000 -&gt; 5000
+const COUNT = 5000;
+const DATA = Array.from({ length: COUNT }, (_, i) =&gt; ({ id: String(i + 1), title: `Ürün ${i + 1}` }));
+
+const drawnRows = new Set(); // Çizilen satırlar (yalnızca bu deney için)
+
+function Row({ title }) {
+  drawnRows.add(title); // Aynı satır yeniden çizilirse iki kez sayılmaz
+  return (
+    &lt;View style={styles.row}&gt;
+      &lt;Text&gt;{title}&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+export default function App() {
+  return (
+    &lt;SafeAreaProvider&gt;
+      &lt;SafeAreaView style={styles.container}&gt;
+        &lt;Pressable style={styles.button} onPress={() =&gt; console.log(&#x27;Çizilen satır:&#x27;, drawnRows.size)}&gt;
+          &lt;Text style={styles.buttonText}&gt;Kaç satır çizildi?&lt;/Text&gt;
+        &lt;/Pressable&gt;
+        &lt;ScrollView&gt;
+          {DATA.map((item) =&gt; (
+            &lt;Row key={item.id} title={item.title} /&gt;
+          ))}
+        &lt;/ScrollView&gt;
+      &lt;/SafeAreaView&gt;
+    &lt;/SafeAreaProvider&gt;
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  button: {
+    margin: 12,
+    padding: 12,
+    borderRadius: 10,
+    backgroundColor: &#x27;#2563eb&#x27;,
+  },
+  buttonText: {
+    color: &#x27;#fff&#x27;,
+    textAlign: &#x27;center&#x27;,
+  },
+  row: {
+    padding: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: &#x27;#e2e8f0&#x27;,
+  },
+});
+</pre></details></div></section>
+<section class="card"><div class="no">2</div><div class="bd"><h2>Ders listesi şablonu</h2><p>1. blok · Adım 3–4 · FlatList: data, renderItem, keyExtractor</p><div class="btns"><a class="go" href="https://snack.expo.dev/?name=w07-sablon-ders-listesi&amp;description=BSM447%20Hafta%207%20%C2%B7%20Ders%20listesi%20%C5%9Fablonu&amp;sdkVersion=55.0.0&amp;platform=web&amp;code=import%20%7B%20FlatList%2C%20StyleSheet%2C%20Text%2C%20View%20%7D%20from%20%27react-native%27%3B%0Aimport%20%7B%20SafeAreaProvider%2C%20SafeAreaView%20%7D%20from%20%27react-native-safe-area-context%27%3B%0A%0Aconst%20COURSES%20%3D%20%5B%0A%20%20%7B%20id%3A%20%271%27%2C%20name%3A%20%27Algoritmalar%27%2C%20credits%3A%206%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%272%27%2C%20name%3A%20%27Veri%20Yap%C4%B1lar%C4%B1%27%2C%20credits%3A%206%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%273%27%2C%20name%3A%20%27Veritaban%C4%B1%20Y%C3%B6netim%20Sistemleri%27%2C%20credits%3A%205%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%274%27%2C%20name%3A%20%27%C4%B0%C5%9Fletim%20Sistemleri%27%2C%20credits%3A%205%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%275%27%2C%20name%3A%20%27Bilgisayar%20A%C4%9Flar%C4%B1%27%2C%20credits%3A%205%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%276%27%2C%20name%3A%20%27Yaz%C4%B1l%C4%B1m%20M%C3%BChendisli%C4%9Fi%27%2C%20credits%3A%205%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%277%27%2C%20name%3A%20%27Mobil%20Uygulama%20Geli%C5%9Ftirme%27%2C%20credits%3A%205%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%278%27%2C%20name%3A%20%27Web%20Programlama%27%2C%20credits%3A%205%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%279%27%2C%20name%3A%20%27Yapay%20Zek%C3%A2%27%2C%20credits%3A%205%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%2710%27%2C%20name%3A%20%27G%C3%B6r%C3%BCnt%C3%BC%20%C4%B0%C5%9Fleme%27%2C%20credits%3A%204%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%2711%27%2C%20name%3A%20%27Bulut%20Bili%C5%9Fim%27%2C%20credits%3A%204%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%2712%27%2C%20name%3A%20%27Siber%20G%C3%BCvenlik%27%2C%20credits%3A%204%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%5D%3B%0A%0Aexport%20default%20function%20CourseList%28%29%20%7B%0A%20%20return%20%28%0A%20%20%20%20%3CSafeAreaProvider%3E%0A%20%20%20%20%20%20%3CSafeAreaView%20style%3D%7Bstyles.container%7D%3E%0A%20%20%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.title%7D%3EDerslerim%3C%2FText%3E%0A%20%20%20%20%20%20%20%20%7B%2F%2A%20FlatList%20buraya%20%2A%2F%7D%0A%20%20%20%20%20%20%3C%2FSafeAreaView%3E%0A%20%20%20%20%3C%2FSafeAreaProvider%3E%0A%20%20%29%3B%0A%7D%0A%0A%2F%2F%20ST%C4%B0LLER%20%28HAZIR%20%E2%80%93%20DOKUNMAYIN%29%0Aconst%20styles%20%3D%20StyleSheet.create%28%7B%0A%20%20container%3A%20%7B%0A%20%20%20%20flex%3A%201%2C%0A%20%20%20%20backgroundColor%3A%20%27%23f8fafc%27%2C%0A%20%20%7D%2C%0A%20%20title%3A%20%7B%0A%20%20%20%20fontSize%3A%2026%2C%0A%20%20%20%20fontWeight%3A%20%27700%27%2C%0A%20%20%20%20color%3A%20%27%230f172a%27%2C%0A%20%20%20%20padding%3A%2016%2C%0A%20%20%7D%2C%0A%20%20row%3A%20%7B%0A%20%20%20%20paddingVertical%3A%2014%2C%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20backgroundColor%3A%20%27%23fff%27%2C%0A%20%20%7D%2C%0A%20%20rowTitle%3A%20%7B%0A%20%20%20%20fontSize%3A%2016%2C%0A%20%20%20%20fontWeight%3A%20%27600%27%2C%0A%20%20%20%20color%3A%20%27%230f172a%27%2C%0A%20%20%7D%2C%0A%20%20rowMeta%3A%20%7B%0A%20%20%20%20fontSize%3A%2013%2C%0A%20%20%20%20color%3A%20%27%2364748b%27%2C%0A%20%20%20%20marginTop%3A%202%2C%0A%20%20%7D%2C%0A%20%20separator%3A%20%7B%0A%20%20%20%20height%3A%201%2C%0A%20%20%20%20marginLeft%3A%2016%2C%0A%20%20%20%20backgroundColor%3A%20%27%23e2e8f0%27%2C%0A%20%20%7D%2C%0A%20%20header%3A%20%7B%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20paddingBottom%3A%208%2C%0A%20%20%20%20fontSize%3A%2013%2C%0A%20%20%20%20color%3A%20%27%23475569%27%2C%0A%20%20%7D%2C%0A%20%20empty%3A%20%7B%0A%20%20%20%20padding%3A%2032%2C%0A%20%20%20%20textAlign%3A%20%27center%27%2C%0A%20%20%20%20color%3A%20%27%2394a3b8%27%2C%0A%20%20%7D%2C%0A%20%20sectionHeader%3A%20%7B%0A%20%20%20%20paddingVertical%3A%206%2C%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20fontSize%3A%2013%2C%0A%20%20%20%20fontWeight%3A%20%27700%27%2C%0A%20%20%20%20color%3A%20%27%231e40af%27%2C%0A%20%20%20%20backgroundColor%3A%20%27%23dbeafe%27%2C%0A%20%20%7D%2C%0A%7D%29%3B%0A" target="_blank" rel="noopener">Snack'te aç</a><button class="cp" data-i="2">Kodu kopyala</button></div><details><summary>Kodu göster</summary><pre id="c2">import { FlatList, StyleSheet, Text, View } from &#x27;react-native&#x27;;
+import { SafeAreaProvider, SafeAreaView } from &#x27;react-native-safe-area-context&#x27;;
+
+const COURSES = [
+  { id: &#x27;1&#x27;, name: &#x27;Algoritmalar&#x27;, credits: 6, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;2&#x27;, name: &#x27;Veri Yapıları&#x27;, credits: 6, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;3&#x27;, name: &#x27;Veritabanı Yönetim Sistemleri&#x27;, credits: 5, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;4&#x27;, name: &#x27;İşletim Sistemleri&#x27;, credits: 5, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;5&#x27;, name: &#x27;Bilgisayar Ağları&#x27;, credits: 5, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;6&#x27;, name: &#x27;Yazılım Mühendisliği&#x27;, credits: 5, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;7&#x27;, name: &#x27;Mobil Uygulama Geliştirme&#x27;, credits: 5, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;8&#x27;, name: &#x27;Web Programlama&#x27;, credits: 5, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;9&#x27;, name: &#x27;Yapay Zekâ&#x27;, credits: 5, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;10&#x27;, name: &#x27;Görüntü İşleme&#x27;, credits: 4, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;11&#x27;, name: &#x27;Bulut Bilişim&#x27;, credits: 4, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;12&#x27;, name: &#x27;Siber Güvenlik&#x27;, credits: 4, type: &#x27;Seçmeli&#x27; },
+];
+
+export default function CourseList() {
+  return (
+    &lt;SafeAreaProvider&gt;
+      &lt;SafeAreaView style={styles.container}&gt;
+        &lt;Text style={styles.title}&gt;Derslerim&lt;/Text&gt;
+        {/* FlatList buraya */}
+      &lt;/SafeAreaView&gt;
+    &lt;/SafeAreaProvider&gt;
+  );
+}
+
+// STİLLER (HAZIR – DOKUNMAYIN)
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: &#x27;#f8fafc&#x27;,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: &#x27;700&#x27;,
+    color: &#x27;#0f172a&#x27;,
+    padding: 16,
+  },
+  row: {
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    backgroundColor: &#x27;#fff&#x27;,
+  },
+  rowTitle: {
+    fontSize: 16,
+    fontWeight: &#x27;600&#x27;,
+    color: &#x27;#0f172a&#x27;,
+  },
+  rowMeta: {
+    fontSize: 13,
+    color: &#x27;#64748b&#x27;,
+    marginTop: 2,
+  },
+  separator: {
+    height: 1,
+    marginLeft: 16,
+    backgroundColor: &#x27;#e2e8f0&#x27;,
+  },
+  header: {
+    paddingHorizontal: 16,
+    paddingBottom: 8,
+    fontSize: 13,
+    color: &#x27;#475569&#x27;,
+  },
+  empty: {
+    padding: 32,
+    textAlign: &#x27;center&#x27;,
+    color: &#x27;#94a3b8&#x27;,
+  },
+  sectionHeader: {
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    fontSize: 13,
+    fontWeight: &#x27;700&#x27;,
+    color: &#x27;#1e40af&#x27;,
+    backgroundColor: &#x27;#dbeafe&#x27;,
+  },
+});
+</pre></details></div></section>
+<section class="card"><div class="no">3</div><div class="bd"><h2>Ders listesi bölümlü (SectionList)</h2><p>1. blok · Adım 5 · yalnızca gösterim</p><div class="btns"><a class="go" href="https://snack.expo.dev/?name=w07-ders-listesi-bolumlu&amp;description=BSM447%20Hafta%207%20%C2%B7%20Ders%20listesi%20b%C3%B6l%C3%BCml%C3%BC%20%28SectionList%29&amp;sdkVersion=55.0.0&amp;platform=web&amp;code=import%20%7B%20SectionList%2C%20StyleSheet%2C%20Text%2C%20View%20%7D%20from%20%27react-native%27%3B%0Aimport%20%7B%20SafeAreaProvider%2C%20SafeAreaView%20%7D%20from%20%27react-native-safe-area-context%27%3B%0A%0Aconst%20COURSES%20%3D%20%5B%0A%20%20%7B%20id%3A%20%271%27%2C%20name%3A%20%27Algoritmalar%27%2C%20credits%3A%206%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%272%27%2C%20name%3A%20%27Veri%20Yap%C4%B1lar%C4%B1%27%2C%20credits%3A%206%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%273%27%2C%20name%3A%20%27Veritaban%C4%B1%20Y%C3%B6netim%20Sistemleri%27%2C%20credits%3A%205%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%274%27%2C%20name%3A%20%27%C4%B0%C5%9Fletim%20Sistemleri%27%2C%20credits%3A%205%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%275%27%2C%20name%3A%20%27Bilgisayar%20A%C4%9Flar%C4%B1%27%2C%20credits%3A%205%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%276%27%2C%20name%3A%20%27Yaz%C4%B1l%C4%B1m%20M%C3%BChendisli%C4%9Fi%27%2C%20credits%3A%205%2C%20type%3A%20%27Zorunlu%27%20%7D%2C%0A%20%20%7B%20id%3A%20%277%27%2C%20name%3A%20%27Mobil%20Uygulama%20Geli%C5%9Ftirme%27%2C%20credits%3A%205%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%278%27%2C%20name%3A%20%27Web%20Programlama%27%2C%20credits%3A%205%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%279%27%2C%20name%3A%20%27Yapay%20Zek%C3%A2%27%2C%20credits%3A%205%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%2710%27%2C%20name%3A%20%27G%C3%B6r%C3%BCnt%C3%BC%20%C4%B0%C5%9Fleme%27%2C%20credits%3A%204%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%2711%27%2C%20name%3A%20%27Bulut%20Bili%C5%9Fim%27%2C%20credits%3A%204%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%20%20%7B%20id%3A%20%2712%27%2C%20name%3A%20%27Siber%20G%C3%BCvenlik%27%2C%20credits%3A%204%2C%20type%3A%20%27Se%C3%A7meli%27%20%7D%2C%0A%5D%3B%0A%0A%2F%2F%20Ayn%C4%B1%20veri%2C%20t%C3%BCre%20g%C3%B6re%20iki%20b%C3%B6l%C3%BCm%3A%20%5B%7B%20title%2C%20data%3A%20%5B...%5D%20%7D%2C%20...%5D%0Aconst%20SECTIONS%20%3D%20%5B%27Zorunlu%27%2C%20%27Se%C3%A7meli%27%5D.map%28%28type%29%20%3D%3E%20%28%7B%0A%20%20title%3A%20type%2C%0A%20%20data%3A%20COURSES.filter%28%28course%29%20%3D%3E%20course.type%20%3D%3D%3D%20type%29%2C%0A%7D%29%29%3B%0A%0Aexport%20default%20function%20CourseList%28%29%20%7B%0A%20%20return%20%28%0A%20%20%20%20%3CSafeAreaProvider%3E%0A%20%20%20%20%20%20%3CSafeAreaView%20style%3D%7Bstyles.container%7D%3E%0A%20%20%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.title%7D%3EDerslerim%3C%2FText%3E%0A%20%20%20%20%20%20%20%20%3CSectionList%0A%20%20%20%20%20%20%20%20%20%20sections%3D%7BSECTIONS%7D%0A%20%20%20%20%20%20%20%20%20%20renderItem%3D%7B%28%7B%20item%20%7D%29%20%3D%3E%20%28%0A%20%20%20%20%20%20%20%20%20%20%20%20%3CView%20style%3D%7Bstyles.row%7D%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.rowTitle%7D%3E%7Bitem.name%7D%3C%2FText%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.rowMeta%7D%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7Bitem.credits%7D%20AKTS%20%C2%B7%20%7Bitem.type%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FText%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FView%3E%0A%20%20%20%20%20%20%20%20%20%20%29%7D%0A%20%20%20%20%20%20%20%20%20%20keyExtractor%3D%7B%28item%29%20%3D%3E%20item.id%7D%0A%20%20%20%20%20%20%20%20%20%20renderSectionHeader%3D%7B%28%7B%20section%20%7D%29%20%3D%3E%20%28%0A%20%20%20%20%20%20%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.sectionHeader%7D%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7Bsection.title%7D%20%28%7Bsection.data.length%7D%29%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FText%3E%0A%20%20%20%20%20%20%20%20%20%20%29%7D%0A%20%20%20%20%20%20%20%20%20%20ItemSeparatorComponent%3D%7B%28%29%20%3D%3E%20%3CView%20style%3D%7Bstyles.separator%7D%20%2F%3E%7D%0A%20%20%20%20%20%20%20%20%20%20stickySectionHeadersEnabled%0A%20%20%20%20%20%20%20%20%2F%3E%0A%20%20%20%20%20%20%3C%2FSafeAreaView%3E%0A%20%20%20%20%3C%2FSafeAreaProvider%3E%0A%20%20%29%3B%0A%7D%0A%0A%2F%2F%20ST%C4%B0LLER%20%28HAZIR%20%E2%80%93%20DOKUNMAYIN%29%0Aconst%20styles%20%3D%20StyleSheet.create%28%7B%0A%20%20container%3A%20%7B%0A%20%20%20%20flex%3A%201%2C%0A%20%20%20%20backgroundColor%3A%20%27%23f8fafc%27%2C%0A%20%20%7D%2C%0A%20%20title%3A%20%7B%0A%20%20%20%20fontSize%3A%2026%2C%0A%20%20%20%20fontWeight%3A%20%27700%27%2C%0A%20%20%20%20color%3A%20%27%230f172a%27%2C%0A%20%20%20%20padding%3A%2016%2C%0A%20%20%7D%2C%0A%20%20row%3A%20%7B%0A%20%20%20%20paddingVertical%3A%2014%2C%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20backgroundColor%3A%20%27%23fff%27%2C%0A%20%20%7D%2C%0A%20%20rowTitle%3A%20%7B%0A%20%20%20%20fontSize%3A%2016%2C%0A%20%20%20%20fontWeight%3A%20%27600%27%2C%0A%20%20%20%20color%3A%20%27%230f172a%27%2C%0A%20%20%7D%2C%0A%20%20rowMeta%3A%20%7B%0A%20%20%20%20fontSize%3A%2013%2C%0A%20%20%20%20color%3A%20%27%2364748b%27%2C%0A%20%20%20%20marginTop%3A%202%2C%0A%20%20%7D%2C%0A%20%20separator%3A%20%7B%0A%20%20%20%20height%3A%201%2C%0A%20%20%20%20marginLeft%3A%2016%2C%0A%20%20%20%20backgroundColor%3A%20%27%23e2e8f0%27%2C%0A%20%20%7D%2C%0A%20%20header%3A%20%7B%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20paddingBottom%3A%208%2C%0A%20%20%20%20fontSize%3A%2013%2C%0A%20%20%20%20color%3A%20%27%23475569%27%2C%0A%20%20%7D%2C%0A%20%20empty%3A%20%7B%0A%20%20%20%20padding%3A%2032%2C%0A%20%20%20%20textAlign%3A%20%27center%27%2C%0A%20%20%20%20color%3A%20%27%2394a3b8%27%2C%0A%20%20%7D%2C%0A%20%20sectionHeader%3A%20%7B%0A%20%20%20%20paddingVertical%3A%206%2C%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20fontSize%3A%2013%2C%0A%20%20%20%20fontWeight%3A%20%27700%27%2C%0A%20%20%20%20color%3A%20%27%231e40af%27%2C%0A%20%20%20%20backgroundColor%3A%20%27%23dbeafe%27%2C%0A%20%20%7D%2C%0A%7D%29%3B%0A" target="_blank" rel="noopener">Snack'te aç</a><button class="cp" data-i="3">Kodu kopyala</button></div><details><summary>Kodu göster</summary><pre id="c3">import { SectionList, StyleSheet, Text, View } from &#x27;react-native&#x27;;
+import { SafeAreaProvider, SafeAreaView } from &#x27;react-native-safe-area-context&#x27;;
+
+const COURSES = [
+  { id: &#x27;1&#x27;, name: &#x27;Algoritmalar&#x27;, credits: 6, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;2&#x27;, name: &#x27;Veri Yapıları&#x27;, credits: 6, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;3&#x27;, name: &#x27;Veritabanı Yönetim Sistemleri&#x27;, credits: 5, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;4&#x27;, name: &#x27;İşletim Sistemleri&#x27;, credits: 5, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;5&#x27;, name: &#x27;Bilgisayar Ağları&#x27;, credits: 5, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;6&#x27;, name: &#x27;Yazılım Mühendisliği&#x27;, credits: 5, type: &#x27;Zorunlu&#x27; },
+  { id: &#x27;7&#x27;, name: &#x27;Mobil Uygulama Geliştirme&#x27;, credits: 5, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;8&#x27;, name: &#x27;Web Programlama&#x27;, credits: 5, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;9&#x27;, name: &#x27;Yapay Zekâ&#x27;, credits: 5, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;10&#x27;, name: &#x27;Görüntü İşleme&#x27;, credits: 4, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;11&#x27;, name: &#x27;Bulut Bilişim&#x27;, credits: 4, type: &#x27;Seçmeli&#x27; },
+  { id: &#x27;12&#x27;, name: &#x27;Siber Güvenlik&#x27;, credits: 4, type: &#x27;Seçmeli&#x27; },
+];
+
+// Aynı veri, türe göre iki bölüm: [{ title, data: [...] }, ...]
+const SECTIONS = [&#x27;Zorunlu&#x27;, &#x27;Seçmeli&#x27;].map((type) =&gt; ({
+  title: type,
+  data: COURSES.filter((course) =&gt; course.type === type),
+}));
+
+export default function CourseList() {
+  return (
+    &lt;SafeAreaProvider&gt;
+      &lt;SafeAreaView style={styles.container}&gt;
+        &lt;Text style={styles.title}&gt;Derslerim&lt;/Text&gt;
+        &lt;SectionList
+          sections={SECTIONS}
+          renderItem={({ item }) =&gt; (
+            &lt;View style={styles.row}&gt;
+              &lt;Text style={styles.rowTitle}&gt;{item.name}&lt;/Text&gt;
+              &lt;Text style={styles.rowMeta}&gt;
+                {item.credits} AKTS · {item.type}
+              &lt;/Text&gt;
+            &lt;/View&gt;
+          )}
+          keyExtractor={(item) =&gt; item.id}
+          renderSectionHeader={({ section }) =&gt; (
+            &lt;Text style={styles.sectionHeader}&gt;
+              {section.title} ({section.data.length})
+            &lt;/Text&gt;
+          )}
+          ItemSeparatorComponent={() =&gt; &lt;View style={styles.separator} /&gt;}
+          stickySectionHeadersEnabled
+        /&gt;
+      &lt;/SafeAreaView&gt;
+    &lt;/SafeAreaProvider&gt;
+  );
+}
+
+// STİLLER (HAZIR – DOKUNMAYIN)
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: &#x27;#f8fafc&#x27;,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: &#x27;700&#x27;,
+    color: &#x27;#0f172a&#x27;,
+    padding: 16,
+  },
+  row: {
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    backgroundColor: &#x27;#fff&#x27;,
+  },
+  rowTitle: {
+    fontSize: 16,
+    fontWeight: &#x27;600&#x27;,
+    color: &#x27;#0f172a&#x27;,
+  },
+  rowMeta: {
+    fontSize: 13,
+    color: &#x27;#64748b&#x27;,
+    marginTop: 2,
+  },
+  separator: {
+    height: 1,
+    marginLeft: 16,
+    backgroundColor: &#x27;#e2e8f0&#x27;,
+  },
+  header: {
+    paddingHorizontal: 16,
+    paddingBottom: 8,
+    fontSize: 13,
+    color: &#x27;#475569&#x27;,
+  },
+  empty: {
+    padding: 32,
+    textAlign: &#x27;center&#x27;,
+    color: &#x27;#94a3b8&#x27;,
+  },
+  sectionHeader: {
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    fontSize: 13,
+    fontWeight: &#x27;700&#x27;,
+    color: &#x27;#1e40af&#x27;,
+    backgroundColor: &#x27;#dbeafe&#x27;,
+  },
+});
+</pre></details></div></section>
+<section class="card"><div class="no">4</div><div class="bd"><h2>Kişi Rehberi şablonu</h2><p>2. ve 3. blok · fetch, yükleniyor/hata, FlatList, arama</p><div class="btns"><a class="go" href="https://snack.expo.dev/?name=w07-sablon-kisi-rehberi&amp;description=BSM447%20Hafta%207%20%C2%B7%20Ki%C5%9Fi%20Rehberi%20%C5%9Fablonu&amp;sdkVersion=55.0.0&amp;platform=web&amp;code=import%20%7B%20useEffect%2C%20useState%20%7D%20from%20%27react%27%3B%0Aimport%20%7B%20ActivityIndicator%2C%20FlatList%2C%20Image%2C%20Pressable%2C%20StyleSheet%2C%20Text%2C%20TextInput%2C%20View%20%7D%20from%20%27react-native%27%3B%0Aimport%20%7B%20SafeAreaProvider%2C%20SafeAreaView%20%7D%20from%20%27react-native-safe-area-context%27%3B%0A%0A%2F%2F%20seed%3A%20her%20seferinde%20ayn%C4%B1%20ki%C5%9Filer%20%C2%B7%20nat%3Dtr%3A%20T%C3%BCrk%C3%A7e%20adlar%20%C2%B7%20COUNT%3A%2050%20%E2%86%92%201000%20%E2%86%92%205000%20deneyin%0Aconst%20COUNT%20%3D%2050%3B%0Aconst%20API_URL%20%3D%20%60https%3A%2F%2Frandomuser.me%2Fapi%2F%3Fresults%3D%24%7BCOUNT%7D%26seed%3Dbsm447%26nat%3Dtr%60%3B%0A%0Aexport%20default%20function%20App%28%29%20%7B%0A%20%20%2F%2F%201.%20DURUM%20%28STATE%29%0A%0A%20%20%2F%2F%202.%20VER%C4%B0Y%C4%B0%20%C3%87EK%0A%0A%20%20%2F%2F%203.%20EKRAN%0A%20%20return%20%28%0A%20%20%20%20%3CSafeAreaProvider%3E%0A%20%20%20%20%20%20%3CSafeAreaView%20style%3D%7Bstyles.container%7D%3E%0A%20%20%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.title%7D%3EKi%C5%9Fi%20Rehberi%3C%2FText%3E%0A%20%20%20%20%20%20%20%20%3CText%20style%3D%7Bstyles.placeholder%7D%3EKi%C5%9Filer%20burada%20listelenecek.%3C%2FText%3E%0A%20%20%20%20%20%20%3C%2FSafeAreaView%3E%0A%20%20%20%20%3C%2FSafeAreaProvider%3E%0A%20%20%29%3B%0A%7D%0A%0A%2F%2F%204.%20ST%C4%B0LLER%20%28HAZIR%20%E2%80%93%20DOKUNMAYIN%29%0Aconst%20styles%20%3D%20StyleSheet.create%28%7B%0A%20%20container%3A%20%7B%0A%20%20%20%20flex%3A%201%2C%0A%20%20%20%20backgroundColor%3A%20%27%23f8fafc%27%2C%0A%20%20%7D%2C%0A%20%20title%3A%20%7B%0A%20%20%20%20fontSize%3A%2026%2C%0A%20%20%20%20fontWeight%3A%20%27700%27%2C%0A%20%20%20%20color%3A%20%27%230f172a%27%2C%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20paddingTop%3A%2016%2C%0A%20%20%20%20paddingBottom%3A%208%2C%0A%20%20%7D%2C%0A%20%20placeholder%3A%20%7B%0A%20%20%20%20padding%3A%2032%2C%0A%20%20%20%20textAlign%3A%20%27center%27%2C%0A%20%20%20%20color%3A%20%27%2394a3b8%27%2C%0A%20%20%7D%2C%0A%20%20loader%3A%20%7B%0A%20%20%20%20marginTop%3A%2040%2C%0A%20%20%7D%2C%0A%20%20info%3A%20%7B%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20paddingBottom%3A%208%2C%0A%20%20%20%20fontSize%3A%2013%2C%0A%20%20%20%20color%3A%20%27%23475569%27%2C%0A%20%20%7D%2C%0A%20%20errorBox%3A%20%7B%0A%20%20%20%20margin%3A%2016%2C%0A%20%20%20%20padding%3A%2016%2C%0A%20%20%20%20borderRadius%3A%2012%2C%0A%20%20%20%20alignItems%3A%20%27center%27%2C%0A%20%20%20%20backgroundColor%3A%20%27%23fef2f2%27%2C%0A%20%20%7D%2C%0A%20%20errorText%3A%20%7B%0A%20%20%20%20color%3A%20%27%23b91c1c%27%2C%0A%20%20%20%20textAlign%3A%20%27center%27%2C%0A%20%20%7D%2C%0A%20%20retry%3A%20%7B%0A%20%20%20%20marginTop%3A%2012%2C%0A%20%20%20%20paddingVertical%3A%208%2C%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20borderRadius%3A%208%2C%0A%20%20%20%20backgroundColor%3A%20%27%23b91c1c%27%2C%0A%20%20%7D%2C%0A%20%20retryText%3A%20%7B%0A%20%20%20%20color%3A%20%27%23fff%27%2C%0A%20%20%20%20fontWeight%3A%20%27700%27%2C%0A%20%20%7D%2C%0A%20%20search%3A%20%7B%0A%20%20%20%20height%3A%2044%2C%0A%20%20%20%20marginHorizontal%3A%2016%2C%0A%20%20%20%20marginBottom%3A%208%2C%0A%20%20%20%20paddingHorizontal%3A%2012%2C%0A%20%20%20%20borderWidth%3A%201%2C%0A%20%20%20%20borderColor%3A%20%27%23cbd5e1%27%2C%0A%20%20%20%20borderRadius%3A%2010%2C%0A%20%20%20%20backgroundColor%3A%20%27%23fff%27%2C%0A%20%20%20%20fontSize%3A%2016%2C%0A%20%20%7D%2C%0A%20%20row%3A%20%7B%0A%20%20%20%20flexDirection%3A%20%27row%27%2C%0A%20%20%20%20alignItems%3A%20%27center%27%2C%0A%20%20%20%20gap%3A%2012%2C%0A%20%20%20%20paddingVertical%3A%2010%2C%0A%20%20%20%20paddingHorizontal%3A%2016%2C%0A%20%20%20%20backgroundColor%3A%20%27%23fff%27%2C%0A%20%20%7D%2C%0A%20%20avatar%3A%20%7B%0A%20%20%20%20width%3A%2048%2C%0A%20%20%20%20height%3A%2048%2C%0A%20%20%20%20borderRadius%3A%2024%2C%0A%20%20%20%20backgroundColor%3A%20%27%23e2e8f0%27%2C%0A%20%20%7D%2C%0A%20%20rowText%3A%20%7B%0A%20%20%20%20flex%3A%201%2C%0A%20%20%7D%2C%0A%20%20name%3A%20%7B%0A%20%20%20%20fontSize%3A%2016%2C%0A%20%20%20%20fontWeight%3A%20%27600%27%2C%0A%20%20%20%20color%3A%20%27%230f172a%27%2C%0A%20%20%7D%2C%0A%20%20detail%3A%20%7B%0A%20%20%20%20fontSize%3A%2013%2C%0A%20%20%20%20color%3A%20%27%2364748b%27%2C%0A%20%20%20%20marginTop%3A%202%2C%0A%20%20%7D%2C%0A%20%20separator%3A%20%7B%0A%20%20%20%20height%3A%201%2C%0A%20%20%20%20marginLeft%3A%2076%2C%0A%20%20%20%20backgroundColor%3A%20%27%23e2e8f0%27%2C%0A%20%20%7D%2C%0A%20%20empty%3A%20%7B%0A%20%20%20%20padding%3A%2032%2C%0A%20%20%20%20textAlign%3A%20%27center%27%2C%0A%20%20%20%20color%3A%20%27%2394a3b8%27%2C%0A%20%20%7D%2C%0A%20%20sortButton%3A%20%7B%0A%20%20%20%20marginHorizontal%3A%2016%2C%0A%20%20%20%20marginBottom%3A%208%2C%0A%20%20%20%20alignSelf%3A%20%27flex-start%27%2C%0A%20%20%20%20paddingVertical%3A%206%2C%0A%20%20%20%20paddingHorizontal%3A%2012%2C%0A%20%20%20%20borderRadius%3A%20999%2C%0A%20%20%20%20backgroundColor%3A%20%27%23e0e7ff%27%2C%0A%20%20%7D%2C%0A%20%20sortText%3A%20%7B%0A%20%20%20%20color%3A%20%27%233730a3%27%2C%0A%20%20%20%20fontWeight%3A%20%27700%27%2C%0A%20%20%7D%2C%0A%7D%29%3B%0A" target="_blank" rel="noopener">Snack'te aç</a><button class="cp" data-i="4">Kodu kopyala</button></div><details><summary>Kodu göster</summary><pre id="c4">import { useEffect, useState } from &#x27;react&#x27;;
+import { ActivityIndicator, FlatList, Image, Pressable, StyleSheet, Text, TextInput, View } from &#x27;react-native&#x27;;
+import { SafeAreaProvider, SafeAreaView } from &#x27;react-native-safe-area-context&#x27;;
+
+// seed: her seferinde aynı kişiler · nat=tr: Türkçe adlar · COUNT: 50 → 1000 → 5000 deneyin
+const COUNT = 50;
+const API_URL = `https://randomuser.me/api/?results=${COUNT}&amp;seed=bsm447&amp;nat=tr`;
+
+export default function App() {
+  // 1. DURUM (STATE)
+
+  // 2. VERİYİ ÇEK
+
+  // 3. EKRAN
+  return (
+    &lt;SafeAreaProvider&gt;
+      &lt;SafeAreaView style={styles.container}&gt;
+        &lt;Text style={styles.title}&gt;Kişi Rehberi&lt;/Text&gt;
+        &lt;Text style={styles.placeholder}&gt;Kişiler burada listelenecek.&lt;/Text&gt;
+      &lt;/SafeAreaView&gt;
+    &lt;/SafeAreaProvider&gt;
+  );
+}
+
+// 4. STİLLER (HAZIR – DOKUNMAYIN)
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: &#x27;#f8fafc&#x27;,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: &#x27;700&#x27;,
+    color: &#x27;#0f172a&#x27;,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 8,
+  },
+  placeholder: {
+    padding: 32,
+    textAlign: &#x27;center&#x27;,
+    color: &#x27;#94a3b8&#x27;,
+  },
+  loader: {
+    marginTop: 40,
+  },
+  info: {
+    paddingHorizontal: 16,
+    paddingBottom: 8,
+    fontSize: 13,
+    color: &#x27;#475569&#x27;,
+  },
+  errorBox: {
+    margin: 16,
+    padding: 16,
+    borderRadius: 12,
+    alignItems: &#x27;center&#x27;,
+    backgroundColor: &#x27;#fef2f2&#x27;,
+  },
+  errorText: {
+    color: &#x27;#b91c1c&#x27;,
+    textAlign: &#x27;center&#x27;,
+  },
+  retry: {
+    marginTop: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    backgroundColor: &#x27;#b91c1c&#x27;,
+  },
+  retryText: {
+    color: &#x27;#fff&#x27;,
+    fontWeight: &#x27;700&#x27;,
+  },
+  search: {
+    height: 44,
+    marginHorizontal: 16,
+    marginBottom: 8,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: &#x27;#cbd5e1&#x27;,
+    borderRadius: 10,
+    backgroundColor: &#x27;#fff&#x27;,
+    fontSize: 16,
+  },
+  row: {
+    flexDirection: &#x27;row&#x27;,
+    alignItems: &#x27;center&#x27;,
+    gap: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    backgroundColor: &#x27;#fff&#x27;,
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: &#x27;#e2e8f0&#x27;,
+  },
+  rowText: {
+    flex: 1,
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: &#x27;600&#x27;,
+    color: &#x27;#0f172a&#x27;,
+  },
+  detail: {
+    fontSize: 13,
+    color: &#x27;#64748b&#x27;,
+    marginTop: 2,
+  },
+  separator: {
+    height: 1,
+    marginLeft: 76,
+    backgroundColor: &#x27;#e2e8f0&#x27;,
+  },
+  empty: {
+    padding: 32,
+    textAlign: &#x27;center&#x27;,
+    color: &#x27;#94a3b8&#x27;,
+  },
+  sortButton: {
+    marginHorizontal: 16,
+    marginBottom: 8,
+    alignSelf: &#x27;flex-start&#x27;,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+    backgroundColor: &#x27;#e0e7ff&#x27;,
+  },
+  sortText: {
+    color: &#x27;#3730a3&#x27;,
+    fontWeight: &#x27;700&#x27;,
+  },
+});
+</pre></details></div></section>
+</main><script>document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const t=document.getElementById('c'+b.dataset.i).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Kopyalandı ✓'}catch(e){b.textContent='Kopyalanamadı'}setTimeout(()=>b.textContent='Kodu kopyala',1800)})</script></body></html>

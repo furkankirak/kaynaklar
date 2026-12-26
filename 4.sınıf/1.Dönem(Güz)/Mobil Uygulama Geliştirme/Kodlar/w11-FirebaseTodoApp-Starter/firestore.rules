@@ -1,0 +1,24 @@
+// =========================================================================
+// TODO (BONUS 1 - İSTEĞE BAĞLI): Firestore Güvenlik Kuralları
+// Bu dosya uygulama tarafından çalıştırılmaz; Firebase Console >
+// Firestore Database > Rules sekmesine yapıştırılıp "Publish" edilir.
+//
+// Ders boyunca kullandığımız Test Mode'un yerine, her kullanıcının
+// YALNIZCA kendi `uid` değerine sahip belgeleri okuyup yazabileceği
+// gerçek (Production) güvenlik kuralı:
+// =========================================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /todos/{todoId} {
+      // TODO (BONUS 1): Sadece giriş yapmış kullanıcı kendi belgesini
+      // okuyabilsin, güncelleyebilsin, silebilsin ve kendi uid'si ile oluşturabilsin:
+      //
+      // allow read, update, delete: if request.auth != null
+      //                             && request.auth.uid == resource.data.uid;
+      // allow create: if request.auth != null
+      //               && request.auth.uid == request.resource.data.uid;
+    }
+  }
+}
